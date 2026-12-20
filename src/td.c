@@ -197,7 +197,7 @@ save_items (Item *items, int count)
 
   if (fclose (fp) != 0)
     {
-      fprintf (stderr, "%s: error closing %s\\n", program_name, path);
+      fprintf (stderr, "%s: error closing %s\n", program_name, path);
       return -1;
     }
   return 0;
@@ -238,6 +238,7 @@ parse_index (const char *s, int count)
 
   return (int) n - 1;
 }
+
 static void
 join_args (char *out, size_t n, int argc, char **argv, int start)
 {
@@ -287,7 +288,7 @@ main (int argc, char **argv)
 
   if (load_items (items, &count) != 0)
     {
-      fprintf (stderr, "%s: cannot locate home directory\n", program_name);
+      fprintf (stderr, "%s: cannot read todo list\n", program_name);
       return EXIT_FAILURE;
     }
 
