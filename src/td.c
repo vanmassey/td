@@ -215,16 +215,19 @@ print_list (Item *items, int count, int all)
 static int
 parse_index (const char *s, int count)
 {
-  int n;
+  char *end;
+  long n;
 
-  if (!s || !isdigit ((unsigned char) s[0]))
+  if (!s || !s[0])
     return -1;
-  n = atoi (s);
-  if (n < 1 || n > count)
+
+  errno = 0;
+  n = strtol (s, &end, 10);
+  if (errno == ERANGE || *end != 0 || n < 1 || n > count)
     return -1;
-  return n - 1;
+
+  return (int) n - 1;
 }
-
 static void
 join_args (char *out, size_t n, int argc, char **argv, int start)
 {
