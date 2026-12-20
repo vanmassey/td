@@ -1,0 +1,30 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build-and-test:
+    timeout-minutes: 10
+    name: Build and test (${{ matrix.compiler }})
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        compiler: [gcc, clang]
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v4
+      - name: Build and run tests
+        run: |
+          make clean
+          make CC=${{ matrix.compiler }} CFLAGS='-g -O2 -Wall -Wextra -Werror' check
+      - name: Check installation target
+        run: |
+          make prefix="$RUNNER_TEMP/td-install" install
+          "$RUNNER_TEMP/td-install/bin/td" --version

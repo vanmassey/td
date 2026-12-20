@@ -21,6 +21,7 @@
 #endif
 
 #include <ctype.h>
+#include <errno.h>
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
@@ -123,7 +124,8 @@ db_path (char *buf, size_t n)
 
   if (!home || !home[0])
     return -1;
-  snprintf (buf, n, "%s/.td_todos", home);
+  if (snprintf (buf, n, "%s/.td_todos", home) >= (int) n)
+    return -1;
   return 0;
 }
 
@@ -140,7 +142,7 @@ load_items (Item *items, int *count)
   *count = 0;
   fp = fopen (path, "r");
   if (!fp)
-    return 0;
+    return errno == ENOENT ? 0 : -1;
 
   while (fgets (line, sizeof line, fp) && *count < MAX_ITEMS)
     {
@@ -163,7 +165,13 @@ load_items (Item *items, int *count)
       (*count)++;
     }
 
-  fclose (fp);
+  if (ferror (fp))
+    {
+      fclose (fp);
+      return -1;
+    }
+  if (fclose (fp) != 0)
+    return -1;
   return 0;
 }
 
@@ -187,7 +195,11 @@ save_items (Item *items, int count)
   for (i = 0; i < count; i++)
     fprintf (fp, "%d|%s\n", items[i].done ? 1 : 0, items[i].text);
 
-  fclose (fp);
+  if (fclose (fp) != 0)
+    {
+      fprintf (stderr, "%s: error closing %s\n", program_name, path);
+      return -1;
+    }
   return 0;
 }
 
@@ -213,14 +225,18 @@ print_list (Item *items, int count, int all)
 static int
 parse_index (const char *s, int count)
 {
-  int n;
+  char *end;
+  long n;
 
-  if (!s || !isdigit ((unsigned char) s[0]))
+  if (!s || !s[0])
     return -1;
-  n = atoi (s);
-  if (n < 1 || n > count)
+
+  errno = 0;
+  n = strtol (s, &end, 10);
+  if (errno == ERANGE || *end != 0 || n < 1 || n > count)
     return -1;
-  return n - 1;
+
+  return (int) n - 1;
 }
 
 static void
@@ -240,12 +256,19 @@ join_args (char *out, size_t n, int argc, char **argv, int start)
 int
 main (int argc, char **argv)
 {
-  Item items[MAX_ITEMS];
+  Item *items;
   int count = 0;
   const char *cmd;
   int argi = 1;
 
   set_program_name (argv[0]);
+
+  items = calloc (MAX_ITEMS, sizeof *items);
+  if (!items)
+    {
+      fprintf (stderr, "%s: memory exhausted\n", program_name);
+      return EXIT_FAILURE;
+    }
 
   while (argi < argc && argv[argi][0] == '-')
     {
@@ -265,7 +288,7 @@ main (int argc, char **argv)
 
   if (load_items (items, &count) != 0)
     {
-      fprintf (stderr, "%s: cannot locate home directory\n", program_name);
+      fprintf (stderr, "%s: cannot read todo list\n", program_name);
       return EXIT_FAILURE;
     }
 
