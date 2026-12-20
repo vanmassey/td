@@ -1,0 +1,11 @@
+2026-12-20  mvanm  <mvanm@localhost>
+
+	Initial public release of td 1.0.
+
+	* src/td.c, src/config.h: Tiny todo list with GNU --help/--version.
+	* Makefile: New file.  GNU standard targets.
+	* configure: New file.  Accepts --prefix.
+	* doc/td.1: New file.
+	* tests/test-td.sh: New file.
+	* contrib/td.cmd: Windows Device Guard fallback.
+	* README, AUTHORS, COPYING, NEWS, INSTALL, ChangeLog: New files.

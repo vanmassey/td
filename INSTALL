@@ -1,0 +1,46 @@
+Installation Instructions
+*************************
+
+Copyright (C) 1994, 1995, 1996, 1999, 2000, 2001, 2002, 2004, 2005,
+2006, 2007, 2008, 2009, 2010, 2011, 2013, 2014, 2015, 2016, 2026 Free
+Software Foundation, Inc.
+
+   Copying and distribution of this file, with or without modification,
+are permitted in any medium without royalty provided the copyright
+notice and this notice are preserved.  This file is offered as-is,
+without warranty of any kind.
+
+Basic Installation
+==================
+
+   Briefly, the shell commands `./configure && make && make install'
+should configure, build, and install this package.
+
+The following commands also work without a generated configure script
+when GNU Make is used:
+
+     make
+     make check
+     make prefix=$HOME/.local install
+
+`./configure` accepts `--prefix=PREFIX` (default `/usr/local`) and
+writes `config.mk`.
+
+Standard GNU Makefile targets are provided: all, install, install-strip,
+installdirs, uninstall, clean, distclean, mostlyclean, maintainer-clean,
+dist, check, and installcheck.
+
+Compilers and Options
+=====================
+
+   You can set `CC`, `CFLAGS`, `CPPFLAGS`, and `LDFLAGS` on the make
+command line, for example:
+
+     make CC=gcc CFLAGS="-g -O2"
+
+On Windows with MinGW:
+
+     make EXEEXT=.exe prefix=%USERPROFILE%/.local
+
+If Device Guard blocks the resulting .exe, use contrib/td.cmd instead
+of installing the binary.

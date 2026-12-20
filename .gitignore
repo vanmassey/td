@@ -1,0 +1,7 @@
+src/td
+src/td.exe
+src/*.o
+config.mk
+config.status
+td-*.tar.gz
+td-1.0/

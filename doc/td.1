@@ -1,0 +1,55 @@
+.TH TD 1 "December 2026" "td 1.0" "User Commands"
+.SH NAME
+td \- tiny todo list
+.SH SYNOPSIS
+.B td
+[\fIOPTION\fR]... [\fICOMMAND\fR] [\fIARG\fR]...
+.SH DESCRIPTION
+.B td
+manages a small todo list stored in the user's home directory
+(\fI$HOME/.td_todos\fR, or \fI%USERPROFILE%\\.td_todos\fR on Windows).
+.SH COMMANDS
+.TP
+(none)
+List open items.
+.TP
+.B ls\fR, \fBlist
+List all items.
+.TP
+.B add \fITEXT
+Add a new item.
+.TP
+.B done \fIN
+Mark item \fIN\fR done.
+.TP
+.B undo \fIN
+Mark item \fIN\fR open.
+.TP
+.B rm \fIN
+Delete item \fIN\fR.
+.TP
+.B clear
+Delete completed items.
+.SH OPTIONS
+.TP
+.BR \-h ", " \-\-help
+Display a help message and exit.
+.TP
+.BR \-V ", " \-\-version
+Output version information and exit.
+.SH FILES
+.TP
+.I $HOME/.td_todos
+Todo database, one item per line, \fIdone|text\fR.
+.SH AUTHOR
+Written by mvanm.
+.SH REPORTING BUGS
+Report bugs to <bug-td@localhost>.
+.SH COPYRIGHT
+Copyright \(co 2026 mvanm.
+License GPLv3+: GNU GPL version 3 or later <https://gnu.org/licenses/gpl.html>.
+.PP
+This is free software: you are free to change and redistribute it.
+There is NO WARRANTY, to the extent permitted by law.
+.SH SEE ALSO
+The full documentation is in the README file of the td distribution.
