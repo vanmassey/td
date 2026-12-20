@@ -22,4 +22,4 @@ Items are stored in $HOME/.td_todos (or %USERPROFILE%\.td_todos on Windows).
 On Windows systems that block unsigned binaries (Device Guard), a
 compatible script is provided in contrib/td.cmd.
 
-Please send bug reports to <bug-td@localhost>.
+Please report bugs at <https://github.com/vanmassey/td/issues>.
