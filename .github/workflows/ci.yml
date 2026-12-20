@@ -10,6 +10,7 @@ permissions:
 
 jobs:
   build-and-test:
+    timeout-minutes: 10
     name: Build and test (${{ matrix.compiler }})
     runs-on: ubuntu-latest
     strategy:
