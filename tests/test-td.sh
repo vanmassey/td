@@ -24,6 +24,7 @@ export HOME USERPROFILE
 "$prog" ls | grep -Fq '[ ]'
 "$prog" rm 2
 "$prog" ls | grep -Fq 'buy milk'
+"$prog" done 1
 "$prog" clear
 "$prog" ls | grep -Fq '(empty)'
 
