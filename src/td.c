@@ -21,6 +21,7 @@
 #endif
 
 #include <ctype.h>
+#include <errno.h>
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
@@ -123,7 +124,8 @@ db_path (char *buf, size_t n)
 
   if (!home || !home[0])
     return -1;
-  snprintf (buf, n, "%s/.td_todos", home);
+  if (snprintf (buf, n, "%s/.td_todos", home) >= (int) n)
+    return -1;
   return 0;
 }
 
@@ -140,7 +142,7 @@ load_items (Item *items, int *count)
   *count = 0;
   fp = fopen (path, "r");
   if (!fp)
-    return 0;
+    return errno == ENOENT ? 0 : -1;
 
   while (fgets (line, sizeof line, fp) && *count < MAX_ITEMS)
     {
@@ -240,12 +242,19 @@ join_args (char *out, size_t n, int argc, char **argv, int start)
 int
 main (int argc, char **argv)
 {
-  Item items[MAX_ITEMS];
+  Item *items;
   int count = 0;
   const char *cmd;
   int argi = 1;
 
   set_program_name (argv[0]);
+
+  items = calloc (MAX_ITEMS, sizeof *items);
+  if (!items)
+    {
+      fprintf (stderr, "%s: memory exhausted\n", program_name);
+      return EXIT_FAILURE;
+    }
 
   while (argi < argc && argv[argi][0] == '-')
     {
