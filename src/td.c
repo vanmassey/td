@@ -165,7 +165,13 @@ load_items (Item *items, int *count)
       (*count)++;
     }
 
-  fclose (fp);
+  if (ferror (fp))
+    {
+      fclose (fp);
+      return -1;
+    }
+  if (fclose (fp) != 0)
+    return -1;
   return 0;
 }
 
@@ -189,7 +195,11 @@ save_items (Item *items, int count)
   for (i = 0; i < count; i++)
     fprintf (fp, "%d|%s\n", items[i].done ? 1 : 0, items[i].text);
 
-  fclose (fp);
+  if (fclose (fp) != 0)
+    {
+      fprintf (stderr, "%s: error closing %s\\n", program_name, path);
+      return -1;
+    }
   return 0;
 }
 
