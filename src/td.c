@@ -32,10 +32,10 @@
 # define PACKAGE_VERSION "1.0"
 #endif
 #ifndef PACKAGE_BUGREPORT
-# define PACKAGE_BUGREPORT "bug-td@localhost"
+# define PACKAGE_BUGREPORT "https://github.com/vanmassey/td/issues"
 #endif
 #ifndef PACKAGE_URL
-# define PACKAGE_URL "https://localhost/td"
+# define PACKAGE_URL "https://github.com/vanmassey/td"
 #endif
 
 #ifdef _WIN32
