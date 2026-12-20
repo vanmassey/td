@@ -3,8 +3,8 @@
 
 PACKAGE = td
 VERSION = 1.0
-PACKAGE_BUGREPORT = bug-td@localhost
-PACKAGE_URL = https://localhost/td
+PACKAGE_BUGREPORT = https://github.com/vanmassey/td/issues
+PACKAGE_URL = https://github.com/vanmassey/td
 
 -include config.mk
 
