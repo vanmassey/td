@@ -1,0 +1,25 @@
+This directory contains td, a tiny command-line todo list.
+
+See the file INSTALL for compilation and installation instructions.
+See the file COPYING for copying conditions (GNU GPL version 3 or later).
+See the file NEWS for a list of major changes in each release.
+See the file ChangeLog for a detailed list of changes.
+
+Basic use after installation:
+
+  td                 list open items
+  td ls              list all items
+  td add buy milk    add an item
+  td done 1          mark item 1 done
+  td undo 1          mark item 1 open
+  td rm 1            delete item 1
+  td clear           delete completed items
+  td --help          GNU-style help
+  td --version       GNU-style version
+
+Items are stored in $HOME/.td_todos (or %USERPROFILE%\.td_todos on Windows).
+
+On Windows systems that block unsigned binaries (Device Guard), a
+compatible script is provided in contrib/td.cmd.
+
+Please report bugs at <https://github.com/vanmassey/td/issues>.

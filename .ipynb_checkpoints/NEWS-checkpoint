@@ -1,0 +1,6 @@
+GNU td NEWS                                   -*- outline -*-
+
+* Noteworthy changes in release 1.0 (2026-12-20) [stable]
+
+  Initial release: add, list, done, undo, rm, and clear commands,
+  with GNU-style --help and --version.
